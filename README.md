@@ -213,6 +213,11 @@ v0.1 已在以下環境完成實際驗證：
 - Root ambiguity 已完成停止且不寫入的 decision-branch 測試；尚未在沒有任何 workspace candidate 的 Desktop session 做完整互動測試。
 - Non-Git→Git 同 root、unborn repository 與 root-change 分支已完成靜態決策測試；依限制未執行 `git init` 建立實際 unborn test repository。
 
+這次尚未發布的觸發條件調整（只在新對話說「繼續」、明確要求，或 commit 準備流程呼叫時觸發）於 2026-11-26 在 Codex Desktop 完成下列實測：
+
+- 在有 handoff 狀態的專案中，於新對話輸入「繼續」會觸發 Resume。
+- 開發任務完成一個階段時，只會詢問是否寫交接檔，不會自行建立 `.codex` 狀態。
+
 ## 已知限制
 
 - 尚未用 GUI 視覺確認 Codex Desktop 側欄是否會立即顯示這個 Skill。
@@ -221,6 +226,7 @@ v0.1 已在以下環境完成實際驗證：
 - 尚未在 Codex Desktop 以實際 Non-Git workspace 完成跨 thread 的 Create、Checkpoint、Handoff 與 Resume E2E。
 - 尚未在實際 unborn Git repository 完成 Resume；目前驗證限於明確的決策與 metadata invariant。
 - 尚未建立惡意 symlink／Windows reparse point，實際驗證 filesystem escape 會被拒絕；目前已驗證正規化 traversal 與 sibling-prefix trap。
+- 觸發條件調整後尚未重新執行 Codex Skill validator，也尚未實測 commit 準備流程（`commit-prep`）呼叫 Checkpoint 更新既有 handoff 的情境。
 - Windows sandbox helper 偶爾會出現 `helper_unknown_error`。現有證據指向執行環境問題，尚無證據顯示與 Skill 缺陷有關。
 
 ## 開發與驗證
