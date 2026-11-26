@@ -9,10 +9,20 @@
 ## 主要功能
 
 - **Create**：為新的獨立開發目標建立續作狀態。
-- **Checkpoint**：在達到重要里程碑、取得驗證結果、遇到阻礙或準備暫停時更新狀態。
+- **Checkpoint**：在使用者明確要求，或 commit 準備流程（例如 `commit-prep`）呼叫時更新狀態。達到里程碑、遇到阻礙或對話變長時，Skill 只會建議，不會自行更新。
 - **Handoff**：在切換對話前更新 canonical handoff。
 - **Resume**：在新的對話中找出 active task，重新確認 project root、handoff、active task 與相關來源，再接著處理 Remaining Work。
 - **Recover**：handoff 遺失或過期時，根據目前可用的 project evidence，重建最低限度且可靠的狀態；Git 模式可以使用 Git history 與 working-tree evidence，Non-Git 模式則不能。
+
+## 觸發時機
+
+只在以下情況使用：
+
+- 在新的對話中說「繼續」、continue 或 resume，且 workspace 內有 handoff 狀態。
+- 使用者明確要求建立、檢查點、交接或復原任務狀態。
+- Commit 準備流程要求更新目前任務的 handoff。
+
+不會因為里程碑、驗證結果、阻礙或長對話而自行觸發。
 
 ## 什麼是 Task
 

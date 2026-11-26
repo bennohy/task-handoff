@@ -1,6 +1,6 @@
 ---
 name: task-handoff
-description: Preserve or resume a Codex Desktop coding task across conversations using project-local handoff state. Use when starting a distinct task that should persist; at a milestone, blocker, validation result, pause, safe checkpoint, handoff, or long/output-heavy conversation; when the user says continue, resume, or 繼續 in a workspace with handoff state; or when recovering missing or stale task state. Do not use for ordinary coding turns without a continuity signal.
+description: Preserve or resume a Codex Desktop coding task across conversations using project-local handoff state. Use only when (1) in a new conversation the user says continue, resume, or 繼續 in a workspace with handoff state; (2) the user explicitly asks to create, checkpoint, hand off, or recover task state; or (3) a commit-preparation workflow asks to update the active task's handoff. Do not invoke on your own judgment for milestones, blockers, validation results, pauses, or long conversations, and not for ordinary coding turns.
 ---
 
 # Task Handoff
@@ -25,9 +25,9 @@ Maintain the minimum project-local state needed to continue one coding task in a
 - **Resume:** Discover the intended task, validate the project, reconstruct current state, and continue within the user's current authorization.
 - **Recover:** Reconstruct task state from project context, available Git evidence, and relevant source when the handoff is missing or stale.
 
-Do not checkpoint after every command. Do not create a new task for an ordinary debugging subproblem that still serves the same delivery goal. If the user begins a clearly independent goal, recommend a separate task and conversation.
+Run Create, Checkpoint, and Handoff only when the user explicitly requests them or a commit-preparation workflow requests a Checkpoint. Run Recover when the user requests it or when Resume finds the handoff missing or stale. A milestone, blocker, validation result, pause, or long conversation is a reason to suggest a checkpoint or handoff to the user, not to perform one. Do not create a new task for an ordinary debugging subproblem that still serves the same delivery goal. If the user begins a clearly independent goal, recommend a separate task and conversation.
 
-Use only signals already available from the current work to decide whether to checkpoint or hand off. Do not perform extra repository scans, reread large documents, or estimate a context percentage solely to make that decision.
+Use only signals already available from the current work to decide whether to suggest a checkpoint or handoff. Do not perform extra repository scans, reread large documents, or estimate a context percentage solely to make that decision.
 
 ## Locate the Project and Task
 
@@ -151,7 +151,7 @@ Revalidate the mode-specific project evidence, then update only materially chang
 
 ### Handoff
 
-Use handoff when the user requests it, the task is pausing, a milestone is complete, the work is changing phase, or the conversation is long or output-heavy enough that switching would improve reliability.
+Use handoff when the user requests it. When the task is pausing, a milestone is complete, the work is changing phase, or the conversation is long or output-heavy enough that switching would improve reliability, suggest a handoff and wait for the user's request.
 
 Reach a safe stopping point: no command or file mutation should still be in progress. Revalidate the mode-specific project evidence and source, fully refresh `current.md`, confirm `.codex/active-task`, and tell the user the handoff is ready. Do not claim that unrun checks passed.
 
